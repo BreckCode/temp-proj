@@ -7,13 +7,26 @@
     "dev": "wrangler dev",
     "start": "wrangler dev",
     "test": "vitest",
-    "cf-typegen": "wrangler types"
+    "cf-typegen": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply temp-proj-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply temp-proj-db --remote"
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "^0.12.4",
+    "@types/bcryptjs": "^2.4.6",
     "@types/node": "^25.8.0",
+    "drizzle-kit": "^0.31.10",
     "typescript": "^5.5.2",
     "vitest": "~3.2.0",
     "wrangler": "^4.92.0"
+  },
+  "dependencies": {
+    "@hono/zod-validator": "^0.8.0",
+    "bcryptjs": "^3.0.3",
+    "drizzle-orm": "^0.45.2",
+    "hono": "^4.12.19",
+    "zod": "^4.4.3"
   }
 }
